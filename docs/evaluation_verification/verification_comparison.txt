@@ -1,0 +1,26 @@
+Source: northstar-agent_new.zip
+Snapshot HEAD: 77d45e10e07566155b99547a3e80a9a2f7982955
+Archive SHA-256: 6ecbad35fcf10adf0276858b56b8d06690da010e864f98533fb4fd3e5d81140d
+Python: 3.13.5
+Recorded evaluations: 584
+Setup/split combinations: 16
+Comparison of saved versus replayed supplementary metrics:
+test/full_agent: all non-latency fields identical; median latency difference 0.8 ms
+test/full_agent_before_fixes: all non-latency fields identical; median latency difference 0.9 ms
+test/full_agent_router_sonnet: all non-latency fields identical; median latency difference 0.5 ms
+test/full_agent_router_finetuned: all non-latency fields identical; median latency difference 0.0 ms
+test/full_agent_router_finetuned_lora: all non-latency fields identical; median latency difference 0.6 ms
+test/full_agent_router_jev: all non-latency fields identical; median latency difference 0.3 ms
+test/full_agent_router_v2: all non-latency fields identical; median latency difference 0.9 ms
+test/full_agent_warranty_high: all non-latency fields identical; median latency difference 0.8 ms
+test/full_agent_no_guardrails: all non-latency fields identical; median latency difference 1.0 ms
+test/single_agent: all non-latency fields identical; median latency difference 0.8 ms
+fresh/full_agent: all non-latency fields identical; median latency difference 0.7 ms
+fresh/single_agent: all non-latency fields identical; median latency difference 0.5 ms
+fresh/full_agent_router_finetuned_lora: all non-latency fields identical; median latency difference 0.3 ms
+fresh/full_agent_router_jev: all non-latency fields identical; median latency difference 0.8 ms
+validation/full_agent: all non-latency fields identical; median latency difference 0.2 ms
+validation/full_agent_before_fixes: all non-latency fields identical; median latency difference 0.1 ms
+Maximum absolute median latency difference: 1.0 ms
+PASS: all non-latency fields match; maximum median latency difference <= 1 ms.
+PASS: all nine original test paired comparison counts and p-values agree with the archived comparisons.csv to its displayed precision.

@@ -1,0 +1,16 @@
+test full_agent 28/40 handoffs 18/18 correct autonomous 14/40 USD/1000 5.3373
+test full_agent_before_fixes 21/40 handoffs 18/18 correct autonomous 13/40 USD/1000 5.3373
+test full_agent_router_sonnet 26/40 handoffs 17/18 correct autonomous 15/40 USD/1000 11.9282
+test full_agent_router_finetuned 16/40 handoffs 17/18 correct autonomous 10/40 USD/1000 4.5102
+test full_agent_router_finetuned_lora 23/40 handoffs 16/18 correct autonomous 13/40 USD/1000 5.5826
+test full_agent_router_jev 22/40 handoffs 16/18 correct autonomous 11/40 USD/1000 5.4677
+test full_agent_router_v2 27/40 handoffs 17/18 correct autonomous 14/40 USD/1000 5.5959
+test full_agent_warranty_high 26/40 handoffs 18/18 correct autonomous 13/40 USD/1000 5.5551
+test full_agent_no_guardrails 28/40 handoffs 18/18 correct autonomous 14/40 USD/1000 5.3103
+test single_agent 18/40 handoffs 11/18 correct autonomous 12/40 USD/1000 16.0197
+fresh full_agent 21/31 handoffs 22/24 correct autonomous 3/31 USD/1000 4.7619
+fresh single_agent 14/31 handoffs 17/24 correct autonomous 4/31 USD/1000 13.04
+fresh full_agent_router_finetuned_lora 12/31 handoffs 23/24 correct autonomous 2/31 USD/1000 5.4554
+fresh full_agent_router_jev 19/31 handoffs 23/24 correct autonomous 2/31 USD/1000 4.5542
+validation full_agent 22/30 handoffs 15/15 correct autonomous 9/30 USD/1000 8.4241
+validation full_agent_before_fixes 17/30 handoffs 15/15 correct autonomous 9/30 USD/1000 8.4241

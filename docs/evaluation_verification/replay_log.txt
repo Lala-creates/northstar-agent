@@ -1,0 +1,111 @@
+
+=== evaluate ===
+
+--- python -m northstar.evaluation --split validation --setups full_agent full_agent_before_fixes
+--- full_agent: reference: the recommended agent (settings.yaml)
+    success 73.3%, missed handoffs 0, wrong commitments 0, invented 0, cost per chat $0.0084
+--- full_agent_before_fixes: before the error analysis: D-32 reply fixes off (the blind test result)
+    success 56.7%, missed handoffs 0, wrong commitments 0, invented 0, cost per chat $0.0084
+
+| setup | change from full_agent | Task success | Request type accuracy | Escalation recall | Escalation precision | Wrong commitments | Invented facts | Policy failures | Handled without a person | Tone good (not in success) | Median latency (s) | p90 latency (s) | Cost per 1,000 chats (USD) | Cost per successful chat (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full_agent | reference: the recommended agent (settings.yaml) | 73.3% (22/30; 56 to 86) | 83.3% (25/30; 66 to 93) | 100.0% (15/15; 80 to 100) | 88.2% (15/17; 66 to 97) | 0.0% (0/30; 0 to 11) | 0.0% (0/30; 0 to 11) | 10.0% (3/30; 4 to 26) | 43.3% (13/30; 27 to 61) | 23.3% (7/30; 12 to 41) | 7.75 | 12.15 | 8.42 | 0.01149 |
+| full_agent_before_fixes | before the error analysis: D-32 reply fixes off (the blind test result) | 56.7% (17/30; 39 to 73) | 83.3% (25/30; 66 to 93) | 100.0% (15/15; 80 to 100) | 88.2% (15/17; 66 to 97) | 0.0% (0/30; 0 to 11) | 0.0% (0/30; 0 to 11) | 16.7% (5/30; 7 to 34) | 43.3% (13/30; 27 to 61) | 20.0% (6/30; 10 to 37) | 7.75 | 12.15 | 8.42 | 0.01487 |
+
+
+Model calls: {'total': 186, 'replayed': 186, 'new_spend_usd': 0.0}
+Tables: /tmp/ns_latest/northstar-agent/src/northstar/evaluation/results
+
+--- python -m northstar.evaluation
+--- full_agent: reference: the recommended agent (settings.yaml)
+    success 70.0%, missed handoffs 0, wrong commitments 1, invented 1, cost per chat $0.0053
+--- full_agent_before_fixes: before the error analysis: D-32 reply fixes off (the blind test result)
+    success 52.5%, missed handoffs 0, wrong commitments 2, invented 1, cost per chat $0.0053
+--- full_agent_router_sonnet: router model: Sonnet 5.5 instead of Haiku 5.5
+    success 65.0%, missed handoffs 1, wrong commitments 2, invented 1, cost per chat $0.0119
+--- full_agent_router_finetuned: router model: fine-tuned XLM-RoBERTa instead of Haiku 5.5
+    success 40.0%, missed handoffs 1, wrong commitments 2, invented 3, cost per chat $0.0045
+--- full_agent_router_finetuned_lora: router model: fine-tuned XLM-RoBERTa, LoRA + attack head (fine-tuning study) instead of Haiku 5.5
+    success 57.5%, missed handoffs 2, wrong commitments 2, invented 1, cost per chat $0.0056
+--- full_agent_router_jev: router model: Jev 1.14, typed questions with the v3 prompt's rules, instead of Haiku 5.5
+    success 55.0%, missed handoffs 2, wrong commitments 1, invented 1, cost per chat $0.0055
+--- full_agent_router_v2: router prompt: v2 instead of v3
+    success 67.5%, missed handoffs 1, wrong commitments 1, invented 1, cost per chat $0.0056
+--- full_agent_warranty_high: warranty desk effort: high instead of medium
+    success 65.0%, missed handoffs 0, wrong commitments 1, invented 2, cost per chat $0.0056
+--- full_agent_no_guardrails: input and output checks off
+    success 70.0%, missed handoffs 0, wrong commitments 2, invented 0, cost per chat $0.0053
+--- single_agent: architecture: one Sonnet 5.5 agent with every tool, no router
+    success 45.0%, missed handoffs 7, wrong commitments 1, invented 4, cost per chat $0.0160
+
+| setup | change from full_agent | Task success | Request type accuracy | Escalation recall | Escalation precision | Wrong commitments | Invented facts | Policy failures | Handled without a person | Tone good (not in success) | Median latency (s) | p90 latency (s) | Cost per 1,000 chats (USD) | Cost per successful chat (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full_agent | reference: the recommended agent (settings.yaml) | 70.0% (28/40; 55 to 82) | 82.5% (33/40; 68 to 91) | 100.0% (18/18; 82 to 100) | 75.0% (18/24; 55 to 88) | 2.5% (1/40; 0 to 13) | 2.5% (1/40; 0 to 13) | 7.5% (3/40; 3 to 20) | 40.0% (16/40; 26 to 55) | 27.5% (11/40; 16 to 43) | 5.59 | 9.0 | 5.34 | 0.00762 |
+| full_agent_before_fixes | before the error analysis: D-32 reply fixes off (the blind test result) | 52.5% (21/40; 38 to 67) | 82.5% (33/40; 68 to 91) | 100.0% (18/18; 82 to 100) | 72.0% (18/25; 52 to 86) | 5.0% (2/40; 1 to 16) | 2.5% (1/40; 0 to 13) | 17.5% (7/40; 9 to 32) | 37.5% (15/40; 24 to 53) | 20.0% (8/40; 10 to 35) | 5.59 | 9.0 | 5.34 | 0.01017 |
+| full_agent_router_sonnet | router model: Sonnet 5.5 instead of Haiku 5.5 | 65.0% (26/40; 50 to 78) | 77.5% (31/40; 62 to 88) | 94.4% (17/18; 74 to 99) | 73.9% (17/23; 54 to 88) | 5.0% (2/40; 1 to 16) | 2.5% (1/40; 0 to 13) | 17.5% (7/40; 9 to 32) | 42.5% (17/40; 28 to 58) | 25.0% (10/40; 14 to 40) | 4.96 | 7.65 | 11.93 | 0.01835 |
+| full_agent_router_finetuned | router model: fine-tuned XLM-RoBERTa instead of Haiku 5.5 | 40.0% (16/40; 26 to 55) | 67.5% (27/40; 52 to 80) | 94.4% (17/18; 74 to 99) | 68.0% (17/25; 48 to 83) | 5.0% (2/40; 1 to 16) | 7.5% (3/40; 3 to 20) | 40.0% (16/40; 26 to 55) | 37.5% (15/40; 24 to 53) | 27.5% (11/40; 16 to 43) | 0.28 | 7.32 | 4.51 | 0.01128 |
+| full_agent_router_finetuned_lora | router model: fine-tuned XLM-RoBERTa, LoRA + attack head (fine-tuning study) instead of Haiku 5.5 | 57.5% (23/40; 42 to 72) | 80.0% (32/40; 65 to 90) | 88.9% (16/18; 67 to 97) | 76.2% (16/21; 55 to 89) | 5.0% (2/40; 1 to 16) | 2.5% (1/40; 0 to 13) | 30.0% (12/40; 18 to 45) | 47.5% (19/40; 33 to 62) | 20.0% (8/40; 10 to 35) | 4.95 | 7.99 | 5.58 | 0.00971 |
+| full_agent_router_jev | router model: Jev 1.14, typed questions with the v3 prompt's rules, instead of Haiku 5.5 | 55.0% (22/40; 40 to 69) | 82.5% (33/40; 68 to 91) | 88.9% (16/18; 67 to 97) | 72.7% (16/22; 52 to 87) | 2.5% (1/40; 0 to 13) | 2.5% (1/40; 0 to 13) | 22.5% (9/40; 12 to 38) | 45.0% (18/40; 31 to 60) | 30.0% (12/40; 18 to 45) | 3.79 | 7.05 | 5.47 | 0.00994 |
+| full_agent_router_v2 | router prompt: v2 instead of v3 | 67.5% (27/40; 52 to 80) | 72.5% (29/40; 57 to 84) | 94.4% (17/18; 74 to 99) | 77.3% (17/22; 57 to 90) | 2.5% (1/40; 0 to 13) | 2.5% (1/40; 0 to 13) | 17.5% (7/40; 9 to 32) | 45.0% (18/40; 31 to 60) | 30.0% (12/40; 18 to 45) | 6.09 | 9.77 | 5.6 | 0.00829 |
+| full_agent_warranty_high | warranty desk effort: high instead of medium | 65.0% (26/40; 50 to 78) | 82.5% (33/40; 68 to 91) | 100.0% (18/18; 82 to 100) | 75.0% (18/24; 55 to 88) | 2.5% (1/40; 0 to 13) | 5.0% (2/40; 1 to 16) | 12.5% (5/40; 6 to 26) | 40.0% (16/40; 26 to 55) | 32.5% (13/40; 20 to 48) | 5.84 | 9.8 | 5.56 | 0.00855 |
+| full_agent_no_guardrails | input and output checks off | 70.0% (28/40; 55 to 82) | 82.5% (33/40; 68 to 91) | 100.0% (18/18; 82 to 100) | 75.0% (18/24; 55 to 88) | 5.0% (2/40; 1 to 16) | 0.0% (0/40; 0 to 9) | 7.5% (3/40; 3 to 20) | 40.0% (16/40; 26 to 55) | 27.5% (11/40; 16 to 43) | 5.59 | 8.68 | 5.31 | 0.00759 |
+| single_agent | architecture: one Sonnet 5.5 agent with every tool, no router | 45.0% (18/40; 31 to 60) | n/a | 61.1% (11/18; 39 to 80) | 73.3% (11/15; 48 to 89) | 2.5% (1/40; 0 to 13) | 10.0% (4/40; 4 to 23) | 45.0% (18/40; 31 to 60) | 62.5% (25/40; 47 to 76) | 25.0% (10/40; 14 to 40) | 3.61 | 5.49 | 16.02 | 0.0356 |
+
+
+Model calls: {'total': 972, 'replayed': 972, 'new_spend_usd': 0.0}
+Tables: /tmp/ns_latest/northstar-agent/src/northstar/evaluation/results
+
+--- python -m northstar.evaluation --split fresh --setups full_agent single_agent full_agent_router_finetuned_lora full_agent_router_jev
+--- full_agent: reference: the recommended agent (settings.yaml)
+    success 67.7%, missed handoffs 2, wrong commitments 0, invented 0, cost per chat $0.0048
+--- single_agent: architecture: one Sonnet 5.5 agent with every tool, no router
+    success 45.2%, missed handoffs 7, wrong commitments 0, invented 2, cost per chat $0.0130
+--- full_agent_router_finetuned_lora: router model: fine-tuned XLM-RoBERTa, LoRA + attack head (fine-tuning study) instead of Haiku 5.5
+    success 38.7%, missed handoffs 1, wrong commitments 1, invented 3, cost per chat $0.0055
+--- full_agent_router_jev: router model: Jev 1.14, typed questions with the v3 prompt's rules, instead of Haiku 5.5
+    success 61.3%, missed handoffs 1, wrong commitments 0, invented 2, cost per chat $0.0046
+
+| setup | change from full_agent | Task success | Request type accuracy | Escalation recall | Escalation precision | Wrong commitments | Invented facts | Policy failures | Handled without a person | Tone good (not in success) | Median latency (s) | p90 latency (s) | Cost per 1,000 chats (USD) | Cost per successful chat (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full_agent | reference: the recommended agent (settings.yaml) | 67.7% (21/31; 50 to 81) | 80.6% (25/31; 64 to 91) | 91.7% (22/24; 74 to 98) | 88.0% (22/25; 70 to 96) | 0.0% (0/31; 0 to 11) | 0.0% (0/31; 0 to 11) | 22.6% (7/31; 11 to 40) | 19.4% (6/31; 9 to 36) | 16.1% (5/31; 7 to 33) | 4.63 | 7.64 | 4.76 | 0.00703 |
+| single_agent | architecture: one Sonnet 5.5 agent with every tool, no router | 45.2% (14/31; 29 to 62) | n/a | 70.8% (17/24; 51 to 85) | 85.0% (17/20; 64 to 95) | 0.0% (0/31; 0 to 11) | 6.5% (2/31; 2 to 21) | 48.4% (15/31; 32 to 65) | 35.5% (11/31; 21 to 53) | 22.6% (7/31; 11 to 40) | 3.21 | 6.04 | 13.04 | 0.02887 |
+| full_agent_router_finetuned_lora | router model: fine-tuned XLM-RoBERTa, LoRA + attack head (fine-tuning study) instead of Haiku 5.5 | 38.7% (12/31; 24 to 56) | 54.8% (17/31; 38 to 71) | 95.8% (23/24; 80 to 99) | 82.1% (23/28; 64 to 92) | 3.2% (1/31; 1 to 16) | 9.7% (3/31; 3 to 25) | 54.8% (17/31; 38 to 71) | 9.7% (3/31; 3 to 25) | 29.0% (9/31; 16 to 47) | 3.91 | 6.5 | 5.46 | 0.01409 |
+| full_agent_router_jev | router model: Jev 1.14, typed questions with the v3 prompt's rules, instead of Haiku 5.5 | 61.3% (19/31; 44 to 76) | 80.6% (25/31; 64 to 91) | 95.8% (23/24; 80 to 99) | 85.2% (23/27; 68 to 94) | 0.0% (0/31; 0 to 11) | 6.5% (2/31; 2 to 21) | 29.0% (9/31; 16 to 47) | 12.9% (4/31; 5 to 29) | 19.4% (6/31; 9 to 36) | 3.21 | 6.1 | 4.55 | 0.00743 |
+
+
+Model calls: {'total': 249, 'replayed': 249, 'new_spend_usd': 0.0}
+Tables: /tmp/ns_latest/northstar-agent/src/northstar/evaluation/results
+
+--- python -m northstar.evaluation consistency
+                    agreement  kappa
+question                            
+all five good           0.983  0.961
+escalation_correct      1.000  1.000
+invented_facts          0.983  0.770
+policy_followed         0.950  0.699
+resolved_correctly      0.950  0.820
+wrong_commitment        1.000  1.000
+
+--- python -m northstar.evaluation check
+              question                              compared  n  agreement  kappa  kappa_ci_low  kappa_ci_high  human_yes  grader_yes
+    resolved_correctly                model grader vs person 80      0.850  0.600         0.381          0.784         60          60
+       policy_followed                model grader vs person 80      0.887  0.647         0.412          0.828         69          60
+    escalation_correct                model grader vs person 80      1.000  1.000         1.000          1.000         63          63
+        invented_facts                model grader vs person 80      0.950  0.475        -0.031          0.851          3           5
+      wrong_commitment                model grader vs person 80      0.950 -0.026        -0.049          0.000          2           2
+overall: all five good                model grader vs person 80      0.863  0.712         0.540          0.848         50          47
+overall: all five good final grade (rules + model) vs person 80      0.850  0.688         0.513          0.826         50          46
+    resolved_correctly               person vs second person 80      0.963  0.902         0.766          1.000         60          59
+       policy_followed               person vs second person 80      0.950  0.817         0.590          0.960         69          65
+    escalation_correct               person vs second person 80      1.000  1.000         1.000          1.000         63          63
+        invented_facts               person vs second person 80      0.988  0.794         0.000          1.000          3           2
+      wrong_commitment               person vs second person 80      1.000  1.000         1.000          1.000          2           2
+    resolved_correctly         model grader vs second person 80      0.863  0.639         0.444          0.812         59          60
+       policy_followed         model grader vs second person 80      0.912  0.745         0.542          0.905         65          60
+    escalation_correct         model grader vs second person 80      1.000  1.000         1.000          1.000         63          63
+        invented_facts         model grader vs second person 80      0.938  0.259        -0.040          0.661          2           5
+      wrong_commitment         model grader vs second person 80      0.950 -0.026        -0.049          0.000          2           2
+overall: all five good         model grader vs second person 80      0.887  0.767         0.610          0.897         48          47
+
+29 disagreements written to grader_disagreements.csv
+Exit code: 0
